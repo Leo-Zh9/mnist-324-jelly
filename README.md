@@ -23,9 +23,9 @@ What changed:
 ## Use of the training and test images
 
 - The filters, and the two larger networks, were fitted on the first 50,000 training images and distorted copies. The last 10,000 training images were used to choose between refits: about 36 for 324 bytes, 24 for 323 bytes and 24 at smaller sizes, 7 of them at 319 bytes.
-- **Four programs of this design were scored on the test images**, each locked first: a 324-byte refit of all 20 filters (9,879, failed, `search/first-try-9879.jelly`), `mnist324.jelly` (9,900), `mnist323.jelly` (9,902) and `mnist319.jelly` (9,900). The last two were the only programs scored at their sizes.
+- **Five programs of this design were scored on the test images**, each locked first: a 324-byte refit of all 20 filters (9,879, failed, `search/first-try-9879.jelly`), `mnist324.jelly` (9,900), `mnist323.jelly` (9,902) and `mnist319.jelly` (9,900). The last two were the only programs scored at their sizes. After those, a 314-byte version with a single filter for digit 9 got 9,888 and failed (`search/failed-314-9888.jelly`).
 - The inherited filters were chosen by their author partly on test scores: 15 programs in mnist-325, and more in earlier projects.
 - All of these scores are close to the 99% line, and two are exactly on it. A difference of a few images says nothing about which program is better in general.
-- Other programs from this project, in other designs, were also scored on the test images earlier: 791-byte NumPy (99.08%), 390-byte x86 (96.43%), 48-byte λM (96.46%), 78-byte Jelly (95.01%), 77-byte Jelly (94.79%), and NumPy or PyLab programs of 145, 143 and 142 bytes (94.83%, 94.83%, 94.72%). None of them shares weights with these entries.
+- Other programs from this project, in other designs, were also scored on the test images earlier: 791-byte NumPy (99.08%), 390-byte x86 (96.43%), 48-byte λM (96.46%), 78-byte Jelly (95.01%), 77-byte Jelly (94.79%), and NumPy or PyLab programs of 145, 143 and 142 bytes (94.83%, 94.83%, 94.72%). None of them shares weights with these entries. A 76-byte Jelly program, [kanishkpaul's](https://github.com/kanishkpaul/mnistiny) with one weight changed, got 95.18% and was not entered.
 
 `search/` holds the working scripts as used. They expect a clone of mnist-325 and the training images nearby, and are not a one-command rebuild.
