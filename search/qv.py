@@ -1,0 +1,2 @@
+import sys; from qs import *
+src,secs,seed,Ta,ga,t=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),float(sys.argv[6]); _,own,fx=setup(0,12); W=np.load(src); F=np.load("D.npy"); q=QS(F,np.tile(Y,10),own,fx,t); q.ga=ga; q.lock=int(ga>0); l0=q.ce(q.S(q.F@W.T.astype(np.float32))); b,l=q.go(W,secs,np.random.default_rng(seed),Ta0=Ta); print(sys.argv[1:],"%.5f -> %.5f"%(l0,l),flush=True); np.save(f"g_{seed}.npy",b)
