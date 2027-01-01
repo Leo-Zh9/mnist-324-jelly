@@ -1,9 +1,9 @@
-"""Run an entry (mnist323.jelly unless another is named) in the original Jelly interpreter on all 10,000 MNIST test images (about 4 CPU minutes).
+"""Run an entry (mnist319.jelly unless another is named) in the original Jelly interpreter on all 10,000 MNIST test images (about 4 CPU minutes).
 
 git clone https://github.com/DennisMitchell/jellylanguage
 git -C jellylanguage checkout 70c9fd93ab009c05dc396f8cc091f72b212fb188
 pip install numpy==2.0.2 sympy==1.13.3
-python verify.py jellylanguage [mnist324.jelly]
+python verify.py jellylanguage [mnist323.jelly]
 """
 import gzip, hashlib, os, sys, urllib.request, warnings
 from multiprocessing import Pool
@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else "jellylanguage")
 from jelly import interpreter
 
-CODE = open(os.path.join(HERE, sys.argv[2] if len(sys.argv) > 2 else "mnist323.jelly"), "rb").read()
+CODE = open(os.path.join(HERE, sys.argv[2] if len(sys.argv) > 2 else "mnist319.jelly"), "rb").read()
 CHAIN = interpreter.parse_code("".join(interpreter.code_page[b] for b in CODE).replace("\u00b6", "\n"))[-1]
 
 
